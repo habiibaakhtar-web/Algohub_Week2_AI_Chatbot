@@ -2,7 +2,7 @@ import streamlit as st
 import json
 import os
 import time
-import requests
+from app.llm_backend import ask_llm
 # Load Chat History
 def load_chats():
 
@@ -173,17 +173,12 @@ if user_message:
     )
 
     # Get AI Response
-    response = requests.post(
-    "http://127.0.0.1:8000/chat",
-    json={
-        "user_prompt": user_message,
-        "system_prompt": system_prompt,
-        "temperature": temperature,
-        "max_tokens": max_tokens
-    }
+    answer = ask_llm(
+    user_prompt=user_message,
+    system_prompt=system_prompt,
+    temperature=temperature,
+    max_tokens=max_tokens
 )
-
-    answer = response.json()["response"]
     with st.chat_message("assistant"):
 
         message_placeholder = st.empty()
