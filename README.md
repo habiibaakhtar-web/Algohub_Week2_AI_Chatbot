@@ -95,7 +95,7 @@ streamlit run main.py
 
 ## 📸 Demo
 
-(Add screenshots or your demo video link here after deployment.)
+https://algoappweek2aichatbot-vpsagt8tae8tq4jtbvfbgn.streamlit.app/
 
 ---
 
